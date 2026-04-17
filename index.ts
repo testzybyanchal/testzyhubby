@@ -1,0 +1,48 @@
+import { Router, type IRouter } from "express";
+import healthRouter from "./health";
+import authRouter from "./auth";
+import prizesRouter from "./prizes";
+import leaderboardRouter from "./leaderboard";
+import quizRouter from "./quiz";
+import questionsRouter from "./questions";
+import battleRouter from "./battle";
+import megaquizRouter from "./megaquiz";
+import referralRouter from "./referral";
+import reviewsRouter from "./reviews";
+import helpRouter from "./help";
+import doubtsRouter from "./doubts";
+import streakRouter from "./streak";
+import bookmarksRouter from "./bookmarks";
+import achievementsRouter from "./achievements";
+import currentAffairsRouter from "./currentaffairs";
+import myStatsRouter from "./mystats";
+import communityNotesRouter from "./community-notes";
+import examCalendarRouter from "./examcalendar";
+import aiDoubtRouter from "./ai-doubt";
+import pyqRouter from "./pyq";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(authRouter);
+router.use(prizesRouter);
+router.use(leaderboardRouter);
+router.use(quizRouter);
+router.use(questionsRouter);
+router.use(battleRouter);
+router.use(megaquizRouter);
+router.use(referralRouter);
+router.use(reviewsRouter);
+router.use(helpRouter);
+router.use(doubtsRouter);
+router.use(streakRouter);
+router.use(bookmarksRouter);
+router.use(achievementsRouter);
+router.use(currentAffairsRouter);
+router.use(myStatsRouter);
+router.use(communityNotesRouter);
+router.use(examCalendarRouter);
+router.use(aiDoubtRouter);
+router.use(pyqRouter);
+
+export default router;

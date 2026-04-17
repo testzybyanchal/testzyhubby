@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Testzy - Govt Exam Preparation"
+version = "1.0.0"
+id = "artifacts/testzy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20940
+
+[services.development]
+run = "pnpm --filter @workspace/testzy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/testzy", "run", "build" ]
+publicDir = "artifacts/testzy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20940"
+BASE_PATH = "/"
